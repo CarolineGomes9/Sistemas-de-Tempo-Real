@@ -1,0 +1,281 @@
+body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #ffcc00;
+    text-shadow: 0 0 10px #ffcc00;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Barra de Saúde */
+.health-bar-container {
+    width: 80%;
+    background-color: #444;
+    margin: 0 auto 30px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #666;
+}
+
+.health-bar {
+    height: 30px;
+    background-color: #00ff00;
+    line-height: 30px;
+    color: black;
+    font-weight: bold;
+    transition: width 0.5s, background-color 0.5s;
+}
+
+/* Sensores */
+.sensors-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.sensor-box {
+    background-color: #333;
+    border: 2px solid #555;
+    border-radius: 10px;
+    padding: 20px;
+    width: 30%;
+    transition: all 0.3s ease;
+}
+
+.value-display {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #00ffcc;
+    margin: 15px 0;
+}
+
+.status-indicator {
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.sabotage-btn {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 5px;
+    width: 100%;
+    font-weight: bold;
+}
+
+.sabotage-btn:hover {
+    opacity: 0.8;
+}
+
+.sabotage-btn:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* Agrupa os botões */
+.btn-group {
+    display: flex;
+    gap: 5px;
+}
+
+/* Botão de Glitch (Amarelo/Raio) */
+.glitch-btn {
+    background-color: #ffcc00;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.2em;
+    width: 20%;
+    /* Pequeno */
+}
+
+.glitch-btn:hover {
+    background-color: #e6b800;
+}
+
+.sabotage-btn {
+    /* Mantenha o estilo anterior, mas ajuste a largura */
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 5px;
+    width: 80%;
+    /* Ocupa o resto do espaço */
+    font-weight: bold;
+}
+
+/* Estado de Falha */
+.sensor-fault {
+    border-color: #ff0000;
+    background-color: #3d1a1a;
+    box-shadow: 0 0 15px red;
+}
+
+.sensor-fault .value-display {
+    color: #ff0000;
+}
+
+/* Estado de Sincronização (H-State) */
+.sensor-sync {
+    border-color: #ffff00;
+    background-color: #333300;
+    box-shadow: 0 0 15px yellow;
+}
+
+.sensor-sync .value-display {
+    color: #ffff00;
+    font-size: 1.5em;
+}
+
+/* Votador */
+.voter-section {
+    margin-top: 30px;
+}
+
+.arrow-down {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #888;
+}
+
+.voter-display {
+    background-color: #222;
+    border: 4px solid #00ff00;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ff00;
+    transition: all 0.5s;
+}
+
+.final-value {
+    font-size: 3.5em;
+    color: #ffffff;
+}
+
+.system-status {
+    font-size: 1.2em;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Estados do Votador */
+.status-safe {
+    border-color: #00ff00;
+    box-shadow: 0 0 20px #00ff00;
+    color: #00ff00;
+}
+
+.status-masked {
+    border-color: #ffcc00;
+    box-shadow: 0 0 20px #ffcc00;
+    color: #ffcc00;
+}
+
+.status-danger {
+    border-color: #ff0000;
+    box-shadow: 0 0 40px #ff0000;
+    color: #ff0000;
+    animation: shake 0.5s infinite;
+}
+
+/* Logs */
+.log-container {
+    background-color: #000;
+    border: 1px solid #333;
+    width: 90%;
+    margin: 30px auto;
+    height: 150px;
+    overflow-y: scroll;
+    text-align: left;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.9em;
+}
+
+.log-container h3 {
+    margin-top: 0;
+    color: #888;
+    border-bottom: 1px solid #333;
+}
+
+.log-container ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.log-container li {
+    border-bottom: 1px solid #1a1a1a;
+    padding: 4px 0;
+    color: #00ff00;
+}
+
+/* Animação de tremor */
+@keyframes shake {
+    0% {
+        transform: translate(1px, 1px) rotate(0deg);
+    }
+
+    10% {
+        transform: translate(-1px, -2px) rotate(-1deg);
+    }
+
+    20% {
+        transform: translate(-3px, 0px) rotate(1deg);
+    }
+
+    30% {
+        transform: translate(3px, 2px) rotate(0deg);
+    }
+
+    40% {
+        transform: translate(1px, -1px) rotate(1deg);
+    }
+
+    50% {
+        transform: translate(-1px, 2px) rotate(-1deg);
+    }
+
+    60% {
+        transform: translate(-3px, 1px) rotate(0deg);
+    }
+
+    70% {
+        transform: translate(3px, 1px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translate(-1px, -1px) rotate(1deg);
+    }
+
+    90% {
+        transform: translate(1px, 2px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(1px, -2px) rotate(-1deg);
+    }
+}

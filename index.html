@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle TMR - Reator Nuclear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>☢️ MONITORAMENTO DO NÚCLEO (TMR) ☢️</h1>
+
+        <div class="health-bar-container">
+            <div id="health-bar" class="health-bar" style="width: 100%;">Saúde do Cluster: 100%</div>
+        </div>
+
+        <div class="sensors-container">
+            <div class="sensor-box" id="box-a">
+                <h2>Sensor A</h2>
+                <div class="value-display" id="val-a">--</div>
+                <div class="status-indicator" id="status-a">OK</div>
+                <div class="btn-group">
+                    <button onclick="triggerGlitch('A')" class="glitch-btn" title="Falha Transiente">⚡</button>
+                    <button onclick="toggleFault('A')" id="btn-a" class="sabotage-btn">Injetar Falha</button>
+                </div>
+            </div>
+
+            <div class="sensor-box" id="box-b">
+                <h2>Sensor B</h2>
+                <div class="value-display" id="val-b">--</div>
+                <div class="status-indicator" id="status-b">OK</div>
+                <div class="btn-group">
+                    <button onclick="triggerGlitch('B')" class="glitch-btn" title="Falha Transiente">⚡</button>
+                    <button onclick="toggleFault('B')" id="btn-b" class="sabotage-btn">Injetar Falha</button>
+                </div>
+            </div>
+
+            <div class="sensor-box" id="box-c">
+                <h2>Sensor C</h2>
+                <div class="value-display" id="val-c">--</div>
+                <div class="status-indicator" id="status-c">OK</div>
+                <div class="btn-group">
+                    <button onclick="triggerGlitch('C')" class="glitch-btn" title="Falha Transiente">⚡</button>
+                    <button onclick="toggleFault('C')" id="btn-c" class="sabotage-btn">Injetar Falha</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="voter-section">
+            <div class="arrow-down">⬇️ VOTAÇÃO (Lógica TMR) ⬇️</div>
+            <div class="voter-display" id="voter-box">
+                <h3>Temperatura Decidida (Consenso)</h3>
+                <div class="final-value" id="final-val">--</div>
+                <div class="system-status" id="system-msg">AGUARDANDO DADOS...</div>
+            </div>
+        </div>
+
+        <div class="log-container">
+            <h3>📜 Log de Operações (Console do Operador)</h3>
+            <ul id="system-logs"></ul>
+        </div>
+
+        <div class="footer-info">
+            <p>Conceito: Triple Modular Redundancy (Cap. 6 Kopetz)</p>
+            <p>Se um sensor falha, os outros dois garantem a segurança.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
